@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neat Countdown Timer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto+Mono:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+
+</head>
+
+<body>
+    <div class="timer-wrapper">
+        <h1>Countdown</h1>
+        <div id="finish-message">
+            <div id="message">Time's Up!</div>
+        </div>
+
+        <div class="progress-display" id="timer-display-area">
+            <svg viewBox="0 0 240 240">
+            <circle class="progress-bar" id="progress-track" cx="120" cy="120" r="110" fill="none" />
+            <circle class="progress-bar" id="progress-fill" cx="120" cy="120" r="110" fill="none" />
+        </svg>
+            <div class="time-display">
+                <div class="time-box" id="minutes">00</div>
+                <div class="breaker">:</div>
+                <div class="time-box" id="seconds">00</div>
+            </div>
+        </div>
+
+
+        <div class="input-area" id="input-area">
+            <input id="timeInput" type="number" placeholder="Enter minutes" min="1" />
+            <div class="presets">
+                <button onclick="setAndStart(5)">5 min</button>
+                <button onclick="setAndStart(15)">15 min</button>
+                <button onclick="setAndStart(30)">30 min</button>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="startBtn" onclick="start()">Start</button>
+            <button id="stopBtn" onclick="stop()" class="hidden">Stop</button>
+            <button id="resumeBtn" onclick="resume()" class="hidden">Continue</button>
+            <button id="resetBtn" onclick="reset()">Reset</button>
+        </div>
+    </div>
+
+    <audio id="alarmSound" src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg" preload="auto"></audio>
+</body>
+
+</html>
